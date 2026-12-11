@@ -70,3 +70,55 @@ Commit the current uncommitted changes, spaced out organically onto empty dates 
 
 `[date]` is the empty start date they gave. The end is today. Never date a commit in the future. Never date a commit on a day that already has a commit.
 
+## Split uncommitted work
+
+Uncommitted work is the only material. Break it into topic groups as if the notes were written over time.
+
+- Group by folder / theme (Linux notes vs Codex notes vs one article series).
+- Size the groups to fit the cadence and the empty eligible days between `[date]` and today.
+- Match this repo's commit message style: quoted basenames joined by `;`
+
+```
+"Note A.md";"Note B.md"
+```
+
+- Keep author name and email as in recent commits. Do not change git config.
+- The message has no `Co-authored-by` trailer for an AI assistant. Author and committer stay the human from recent commits.
+- Do not reset, rebase, or amend existing commits.
+- Do not include files that are already committed and unchanged.
+
+Cadence vs group count:
+
+| Cadence | How to split |
+|---|---|
+| everyday | About one commit on each empty eligible day. Split or merge groups so you can fill those days. |
+| multiple times a day | Smaller groups. 2–4 commits on an active empty day, in session clusters. |
+| every so often | Fewer, larger groups. Active empty days with 1–3 commits, then irregular gaps. |
+
+## Place dates
+
+Eligible days are empty calendar days from `[date]` through today, minus avoided weekdays. Skip any day that already has a commit. If they chose **no weekends**, skip Saturday and Sunday. If they chose **weekends any time**, Saturday and Sunday stay eligible at any hour.
+
+Eligible clock times are the local day minus avoided hours. Each offered option already pairs a weekday window with a weekend rule. Apply both sides.
+
+- Use this repo's existing timezone offset (usually `-0700` / `-0800`).
+- Never place a commit in an avoided hour or weekday.
+- **Weekday evenings before sleep** — weekdays after work and before sleep (about **18:00–23:00** local). Avoid work hours (default **09:00–18:00**) and after-sleep late night.
+- **Weekdays any time** — any hour on weekdays, including work hours.
+- **Weekday late nights** — weekdays about **23:00–04:00** local. A stamp after midnight belongs to that next calendar day, which must still be an empty eligible day.
+- **Weekday work hours** — weekdays about **09:00–18:00** local.
+- **Weekends any time** — Saturday and Sunday, any hour, unless they named a narrower weekend window.
+- **No weekends** — skip Saturday and Sunday.
+- Sensible single choices are the eight combinations in the question. A sensible multi-select is two weekday windows that do not overlap and share the same weekend rule, such as weekday evenings before sleep and weekday late nights, both with weekends any time. Apply every selected side.
+- If they are working and gave no hours, and did not pick one of the options above, default avoid is **weekdays 09:00–18:00** local. Evenings, late nights, and weekends are allowed unless they said otherwise.
+- These vaults commonly land in evening / late-night sessions (about 20:00–04:00) when no avoid window and no "before sleep" choice blocks that.
+- Times must look organic: irregular minutes and seconds, uneven gaps, not a metronome.
+- Session clusters are good (two commits 45–120 minutes apart, then a longer gap).
+- Set both `GIT_AUTHOR_DATE` and `GIT_COMMITTER_DATE` to the same stamp.
+
+Cadence on the calendar (empty days only):
+
+- **everyday** — one commit on each empty eligible day. Vary the hour.
+- **multiple times a day** — several commits on most empty eligible days, clustered into 1–2 sessions (for example evening, then later that night).
+- **every so often** — skip 1–4 empty eligible days at irregular intervals. Do not hit every empty day.
+
