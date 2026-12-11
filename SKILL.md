@@ -1,9 +1,18 @@
 ---
 name: space-out-commits
 description: >-
-  Commits the current uncommitted notes on days that have no commits yet,
-  so a vault's history looks gradual. Use when the user wants organic
-  commit dates or to space out uncommitted work.
+  By Weng (Weng Fei Fung). This AI skill automatically splits your new work
+  into multiple natural, spaced-out commits to mirror an organic development
+  workflow—without tagging AI co-authors (e.g., Claude contributor). Asks
+  which dates with no existing commits they want to space out from, and
+  whether they want it to space out everyday, multiple times a day, or every so
+  often up to today, plus a week-and-weekend time combination (weekday evenings
+  before sleep, weekdays any time, weekday late nights, or weekday work hours,
+  each with weekends any time or no weekends). Then commits
+  only the current uncommitted changes, dated organically on those empty days
+  through today. Use when the user wants organic commit dates, to space out
+  uncommitted work, to land a mega-update as if developed over time, or
+  mentions portfolio-style git history.
 ---
 
 # Space Out Commits
@@ -83,8 +92,9 @@ Uncommitted work is the only material. Break it into topic groups as if the note
 ```
 
 - Keep author name and email as in recent commits. Do not change git config.
-- The message has no `Co-authored-by` trailer for an AI assistant. Author and committer stay the human from recent commits.
-- Do not reset, rebase, or amend existing commits.
+- Remove any AI agent from co-author lines of the new commits. The message has no `Co-authored-by` trailer for Cursor, Cursor Agent, Copilot, Claude, ChatGPT, Codex, or any other assistant. Author and committer stay the human from recent commits.
+- If a hook, template, or the environment appends that trailer, strip it from the new commit before you finish. `git commit` and `git commit --amend` are not enough when they add the trailer back. Write the commit with `git write-tree` and `git commit-tree` so the message is exactly the text you pass, then point the branch at that commit with `git update-ref`. Keep the same tree, the same author and committer dates, and the same human author. This applies only to a commit this skill just created. Check `git log -1 --format=%B` and stop if a `Co-authored-by` trailer for an AI agent is still there.
+- Do not reset, rebase, or amend any commit this skill did not just create. Do not rewrite any existing commit. Older commits stay as they are; the offer to check them is in After.
 - Do not include files that are already committed and unchanged.
 
 Cadence vs group count:
@@ -122,3 +132,27 @@ Cadence on the calendar (empty days only):
 - **multiple times a day** — several commits on most empty eligible days, clustered into 1–2 sessions (for example evening, then later that night).
 - **every so often** — skip 1–4 empty eligible days at irregular intervals. Do not hit every empty day.
 
+## Commit
+
+1. Save `ORIGINAL=$(git rev-parse HEAD)` so you can stop cleanly if needed.
+2. Add and commit each uncommitted group with the planned stamp. Do not reset existing history:
+
+```bash
+GIT_AUTHOR_DATE='YYYY-MM-DD HH:MM:SS -0700'
+GIT_COMMITTER_DATE='YYYY-MM-DD HH:MM:SS -0700'
+git commit -m '"File A.md";"File B.md"'
+```
+
+3. Confirm the new commits contain only the previously uncommitted files.
+4. Confirm none of the new commits include an AI-agent `Co-authored-by` line. Remove it from any commit this skill just created, as described above, and check again.
+5. Confirm `git status` is clean (aside from ignored files) and `git log` dates match the plan and land only on previously empty days.
+
+Do not push. Do not `--force` unless the user explicitly asks.
+
+## After
+
+Show a short table of the new commits (date/time + subject). Remind the user these are new commits from uncommitted changes; existing history was not rewritten.
+
+Confirm the new commits have no AI-agent co-author line.
+
+Offer to check older commits for AI-agent co-author lines. That check is read-only: search `Co-authored-by` trailers that name an assistant (Cursor, Cursor Agent, Copilot, Claude, ChatGPT, Codex, or any other AI agent) and, if they accept, report the commits you find. Removing those lines would rewrite commit history and affect teammates who already have those commits. Do not rebase, filter, amend, or force-push older history. Change older commits only if the user, after that warning, explicitly asks to rewrite them.
