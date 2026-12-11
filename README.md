@@ -1,0 +1,22 @@
+# Space Out Commits
+
+By Weng (Weng Fei Fung)
+
+![Last Commit](https://img.shields.io/github/last-commit/Siphon880gh/skill-commits-spaced-out-and-organic/main)
+<a target="_blank" href="https://github.com/Siphon880gh" rel="nofollow"><img src="https://img.shields.io/badge/GitHub--blue?style=social&logo=GitHub" alt="Github" data-canonical-src="https://img.shields.io/badge/GitHub--blue?style=social&logo=GitHub" style="max-width:8.5ch;"></a>
+<a target="_blank" href="https://www.linkedin.com/in/weng-fung/" rel="nofollow"><img src="https://img.shields.io/badge/LinkedIn-blue?style=flat&logo=linkedin&labelColor=blue" alt="Linked-In" data-canonical-src="https://img.shields.io/badge/LinkedIn-blue?style=flat&amp;logo=linkedin&amp;labelColor=blue" style="max-width:10ch;"></a>
+<a target="_blank" href="https://www.youtube.com/@WengTeachesCode/" rel="nofollow"><img src="https://img.shields.io/badge/Youtube-red?style=flat&logo=youtube&labelColor=red" alt="Youtube" data-canonical-src="https://img.shields.io/badge/Youtube-red?style=flat&amp;logo=youtube&amp;labelColor=red" style="max-width:10ch;"></a>
+
+This skill commits notes that are not committed yet. It dates them on days that do not already have a commit, from a start day you pick through today.
+
+It asks three things before it writes anything:
+
+- which empty day to start from
+- every day, several times a day, or every so often
+- weekday hours, and whether weekends are included
+
+Notes are grouped by topic. Clock times are uneven. New commits keep your name on them and do not add an AI co-author.
+
+Commits already in the repo stay as they are.
+
+The skill file is `SKILL.md`.
